@@ -1,13 +1,18 @@
 package com.pfe.controller;
 
+import com.pfe.dto.EtablissementDTO;
 import com.pfe.model.Diplome;
+import com.pfe.model.Etablissement;
 import com.pfe.model.Notification;
 import com.pfe.service.DiplomeService;
 import com.pfe.repository.NotificationRepository;
+import com.pfe.service.EtablissementService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/etablissement")
@@ -15,10 +20,22 @@ import java.util.List;
 public class EtablissementController {
 
     @Autowired
+    private EtablissementService etablissementService;
+
+    @Autowired
     private DiplomeService diplomeService;
 
     @Autowired
     private NotificationRepository notificationRepository;
+
+    @GetMapping("/etablissements")
+    public ResponseEntity<List<EtablissementDTO>> getEtbs() {
+        List<Etablissement> etablissements = etablissementService.listerTous();
+        List<EtablissementDTO> dtos = etablissements.stream()
+                .map(e -> new EtablissementDTO(e.getId(), e.getNom(), e.getAdresse()))
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(dtos);
+    }
 
     /**
      * Endpoint pour récupérer les diplômes marqués comme "INCOMPLET"

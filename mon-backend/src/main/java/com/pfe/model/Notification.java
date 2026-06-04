@@ -2,70 +2,40 @@ package com.pfe.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Notification {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    public Long getId() {
-        return id;
-    }
-
-    public Diplome getDiplome() {
-        return diplome;
-    }
-
-    public void setDiplome(Diplome diplome) {
-        this.diplome = diplome;
-    }
-
-    public Etablissement getEtablissement() {
-        return etablissement;
-    }
-
-    public void setEtablissement(Etablissement etablissement) {
-        this.etablissement = etablissement;
-    }
-
-    public LocalDateTime getDateCreation() {
-        return dateCreation;
-    }
-
-    public void setDateCreation(LocalDateTime dateCreation) {
-        this.dateCreation = dateCreation;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     private String message;
+    private String type;
+    private String motif;
+
     private LocalDateTime dateCreation;
-    private boolean lu = false; // Pour savoir si l'établissement a vu l'alerte
+
+    private boolean lu = false;
+
+    private String destinataireRole;
 
     @ManyToOne
-    private Etablissement etablissement; // La cible de la notification
+    @JoinColumn(name = "etablissement_id")
+    private Etablissement etablissement;
 
     @ManyToOne
-    private Diplome diplome; // Le diplôme concerné pour cliquer et corriger direct
+    @JoinColumn(name = "diplome_id")
+    private Diplome diplome;
 
-    public boolean isLu() {
-        return lu;
-    }
-
-    public void setLu(boolean lu) {
-        this.lu = lu;
+    @PrePersist
+    protected void onCreate() {
+        dateCreation = LocalDateTime.now();
     }
 }

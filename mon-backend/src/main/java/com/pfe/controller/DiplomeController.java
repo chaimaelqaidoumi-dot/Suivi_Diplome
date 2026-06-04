@@ -2,8 +2,15 @@ package com.pfe.controller;
 
 import com.pfe.model.Diplome;
 import com.pfe.model.StatutDiplome;
+import com.pfe.dto.DiplomeDTO;
 import com.pfe.repository.DiplomeRepository;
+import com.pfe.repository.EtablissementRepository;
+import com.pfe.service.DiplomeService;
+import com.pfe.service.NotificationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -12,7 +19,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,76 +31,95 @@ import java.util.Map;
 @CrossOrigin(origins = "http://localhost:3000")
 public class DiplomeController {
 
+    private static final Logger log = LoggerFactory.getLogger(DiplomeController.class);
+
     @Autowired
     private DiplomeRepository diplomeRepository;
 
+    @Autowired
+    private EtablissementRepository etablissementRepository;
+
+    @Autowired
+    private DiplomeService diplomeService;
+
+    @Autowired
+    private NotificationService notificationService;
+
     private final String UPLOAD_DIR = "uploads/";
 
-    // 1. DÉPÔT PAR LOT (Bureau d'Ordre)
-    @PostMapping("/upload")
-    public ResponseEntity<?> uploadDiplome(
+    @PostMapping("/upload-lot")
+    public ResponseEntity<?> uploadLot(
             @RequestParam("file") MultipartFile file,
-            @RequestParam("intitule") String intitule,
-            @RequestParam("nomEtudiant") String nomEtudiant,
-            @RequestParam("filiere") String filiere,
-            @RequestParam("numeroEnvoi") String numeroEnvoi) {
+            @RequestParam(value = "cin", required = false) String cin,
+            @RequestParam(value = "cne", required = false) String cne,
+            @RequestParam(value = "nomLaureat", required = false) String nomLaureat,
+            @RequestParam(value = "prenomLaureat", required = false) String prenomLaureat,
+            @RequestParam("typeDiplome") String typeDiplome,
+            @RequestParam("numeroEnvoi") String numeroEnvoi,
+            @RequestParam("idEtablissement") Long idEtablissement,
+            @RequestParam(value = "dateSignatureDoyen", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateSignatureDoyen,
+            @RequestParam(value = "dateDepot", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDepot) {
 
         try {
-            // Sauvegarde du fichier physique
-            byte[] bytes = file.getBytes();
-            Path path = Paths.get(UPLOAD_DIR + file.getOriginalFilename());
-            Files.write(path, bytes);
+            Path uploadPath = Paths.get(UPLOAD_DIR);
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
 
-            Diplome diplome = new Diplome();
-            diplome.setIntitule(intitule);
-            diplome.setNomEtudiant(nomEtudiant);
-            diplome.setFiliere(filiere);
-            diplome.setNumeroEnvoi(numeroEnvoi);
-            diplome.setFichierPath(path.toString());
-            diplome.setStatut(StatutDiplome.EN_ATTENTE_VERIFICATION);
-            diplome.setDateDepot(LocalDateTime.now());
+            String fileName = System.currentTimeMillis() + "_" + file.getOriginalFilename();
+            Path path = uploadPath.resolve(fileName);
+            Files.write(path, file.getBytes());
 
-            return ResponseEntity.ok(diplomeRepository.save(diplome));
+            Diplome lot = new Diplome();
+            lot.setCin(cin);
+            lot.setCne(cne);
+            lot.setNomLaureat(nomLaureat);
+            lot.setPrenomLaureat(prenomLaureat);
+            lot.setTypeDiplome(typeDiplome);
+            lot.setNumeroEnvoi(numeroEnvoi);
+            lot.setFichierPath(path.toString());
+            lot.setStatut(StatutDiplome.DEPOSE_ETABLISSEMENT);
+
+            String numeroDossier = "DOS-" + System.currentTimeMillis();
+            lot.setNumeroDossier(numeroDossier);
+
+            if (dateSignatureDoyen != null) {
+                lot.setDateSignatureVicePresident(dateSignatureDoyen.atStartOfDay());
+            }
+            if (dateDepot != null) {
+                lot.setDateDepotEtablissement(dateDepot.atStartOfDay());
+            } else {
+                lot.setDateDepotEtablissement(LocalDateTime.now());
+            }
+
+            etablissementRepository.findById(idEtablissement).ifPresent(lot::setEtablissement);
+
+            Diplome saved = diplomeRepository.save(lot);
+
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "Lot depose avec succes");
+            response.put("diplome", DiplomeDTO.fromEntity(saved));
+
+            return ResponseEntity.ok(response);
+
         } catch (IOException e) {
-            return ResponseEntity.status(500).body("Erreur lors de l'upload du fichier");
+            log.error("Erreur lors de l'enregistrement du fichier", e);
+            return ResponseEntity.status(500).body("Erreur lors de l'enregistrement du fichier : " + e.getMessage());
         }
     }
 
-    // 2. FILTRAGE POUR LES RESPONSABLES (Par établissement et statut)
-    @GetMapping("/a-verifier")
-    public List<Diplome> getDiplomesAVerifier() {
-        return diplomeRepository.findAll(); // À améliorer plus tard avec le filtrage par établissement
-    }
-
-    // 3. ACTION : VALIDER OU INCOMPLET (Responsable Présidence)
-    @PutMapping("/{id}/decider")
-    public ResponseEntity<Diplome> deciderDiplome(
-            @PathVariable Long id,
-            @RequestBody Map<String, String> decision) {
-
-        Diplome diplome = diplomeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Diplôme non trouvé"));
-
-        String action = decision.get("action"); // "VALIDER" ou "INCOMPLET"
-
-        if ("VALIDER".equals(action)) {
-            diplome.setStatut(StatutDiplome.VALIDE_PRESIDENCE);
-            diplome.setDateValidationPres(LocalDateTime.now());
-        } else {
-            diplome.setStatut(StatutDiplome.INCOMPLET);
-            diplome.setMotifErreur(decision.get("motif"));
+    @GetMapping
+    public ResponseEntity<List<DiplomeDTO>> getAllDiplomes() {
+        try {
+            List<Diplome> diplomes = diplomeRepository.findAll();
+            List<DiplomeDTO> dtos = new ArrayList<>();
+            for (Diplome diplome : diplomes) {
+                dtos.add(DiplomeDTO.fromEntity(diplome));
+            }
+            return ResponseEntity.ok(dtos);
+        } catch (Exception e) {
+            log.error("Erreur lors de la recuperation des diplomes", e);
+            return ResponseEntity.ok(new ArrayList<>());
         }
-
-        return ResponseEntity.ok(diplomeRepository.save(diplome));
-    }
-
-    // 4. STATISTIQUES (Vice-Président)
-    @GetMapping("/stats")
-    public Map<String, Long> getStats() {
-        return Map.of(
-                "valides", diplomeRepository.countByStatut(StatutDiplome.VALIDE_PRESIDENCE),
-                "en_attente", diplomeRepository.countByStatut(StatutDiplome.EN_ATTENTE_VERIFICATION),
-                "incomplets", diplomeRepository.countByStatut(StatutDiplome.INCOMPLET)
-        );
     }
 }

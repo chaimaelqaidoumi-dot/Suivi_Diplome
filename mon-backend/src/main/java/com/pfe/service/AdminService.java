@@ -5,9 +5,7 @@ import com.pfe.repository.UtilisateurRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
-
 
 @Service
 public class AdminService {
@@ -18,14 +16,10 @@ public class AdminService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    // Créer ou Modifier (Hachage automatique si nouveau mdp)
     public Utilisateur sauvegarderUtilisateur(Utilisateur user) {
-        // On vérifie si le mot de passe n'est pas nul
-        if (user.getMotDePasse() != null) {
-            // On convertit explicitement en String pour utiliser startsWith
-            String mdp = user.getMotDePasse().toString();
-
-            // Si le mot de passe ne commence pas par le préfixe de hachage BCrypt "$2a$"
+        // Correction : utiliser getMotDePasse() au lieu de getMot_de_passe()
+        if (user.getMotDePasse() != null && !user.getMotDePasse().isEmpty()) {
+            String mdp = user.getMotDePasse();
             if (!mdp.startsWith("$2a$")) {
                 user.setMotDePasse(passwordEncoder.encode(mdp));
             }

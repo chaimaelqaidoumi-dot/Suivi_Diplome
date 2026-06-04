@@ -30,7 +30,7 @@ public class EtablissementService {
 
     public Diplome creerDiplome(Diplome diplome) {
         // Correction de l'erreur String -> Enum
-        diplome.setStatut(StatutDiplome.EN_ATTENTE_BO);
+        diplome.setStatut(StatutDiplome. DEPOSE_ETABLISSEMENT);
         return diplomeRepository.save(diplome);
     }
 

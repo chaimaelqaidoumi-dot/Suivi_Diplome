@@ -16,25 +16,25 @@ public class Utilisateur {
     private Long id;
 
     private String nom;
+    private String prenom;
 
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "mot_de_passe", nullable = false)
     private String motDePasse;
 
     @Enumerated(EnumType.STRING)
-    private RoleType role; // Utilisation d'une Enum pour plus de sécurité
+    private RoleType role;  // Utilise l'enum externe
 
     @ManyToOne
     @JoinColumn(name = "id_etablissement")
     private Etablissement etablissement;
 
-    // L'énumération pour gérer tes différents acteurs
-    public enum RoleType {
-        BO_ETABLISSEMENT,      // Bureau d'ordre Établissement
-        RESPONSABLE_PRESIDENCE, // Responsables FST, EST, etc.
-        VICE_PRESIDENT,         // Signature et stats
-        BO_PRESIDENCE           // Archivage et envoi final
+    public String getMot_de_passe() {
+        return this.motDePasse;
     }
+
+    // ⚠️ Supprimez l'enum interne qui est ici !
+    // Ne gardez que l'import de l'enum externe
 }

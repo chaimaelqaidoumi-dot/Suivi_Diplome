@@ -4,36 +4,51 @@ import com.pfe.dto.LoginRequest;
 import com.pfe.model.Utilisateur;
 import com.pfe.repository.UtilisateurRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*") // Autorise toutes les connexions (React port 3000 ou 3001)
+@CrossOrigin(origins = "http://localhost:3000")
 public class AuthController {
 
     @Autowired
     private UtilisateurRepository utilisateurRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
-        // Recherche de l'utilisateur par son email
+        System.out.println("Tentative de connexion pour : " + loginRequest.getEmail());
+
         Optional<Utilisateur> userOpt = utilisateurRepository.findByEmail(loginRequest.getEmail());
 
         if (userOpt.isPresent()) {
             Utilisateur user = userOpt.get();
+            System.out.println("Utilisateur trouvé avec rôle: " + user.getRole());
 
-            // Vérification du mot de passe (comparaison directe pour tes tests)
+            // Version SIMPLE - comparaison directe (si vous n'utilisez pas BCrypt)
             if (user.getMotDePasse().equals(loginRequest.getMotDePasse())) {
-                // Succès : on renvoie l'objet utilisateur complet (avec son rôle et établissement)
-                return ResponseEntity.ok(user);
-            }
-        }
+                Map<String, Object> response = new HashMap<>();
+                response.put("id", user.getId());
+                response.put("email", user.getEmail());
+                response.put("nom", user.getNom());
+                response.put("prenom", user.getPrenom());
+                response.put("role", user.getRole().toString());
+                response.put("message", "Connexion réussie");
 
-        // Échec : identifiants incorrects
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Email ou mot de passe incorrect");
+                return ResponseEntity.ok(response);
+            } else {
+                return ResponseEntity.status(401).body("Mot de passe incorrect");
+            }
+        } else {
+            return ResponseEntity.status(404).body("Utilisateur non trouvé");
+        }
     }
 }

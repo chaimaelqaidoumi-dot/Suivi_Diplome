@@ -1,24 +1,29 @@
-package com.pfe.model; // Vérifiez que le package correspond bien au vôtre
+package com.pfe.model;
 
 public enum StatutDiplome {
 
+    DEPOSE_ETABLISSEMENT("DEPOSE_ETABLISSEMENT", "Déposé par l'établissement"),
+    RECU_PRESIDENCE("RECU_PRESIDENCE", "Reçu à la présidence"),
+    VALIDE("VALIDE", "Validé par le service présidence"),
+    INCOMPLET("INCOMPLET", "Incomplet - à corriger"),
+    SIGNE_VP("SIGNE_VP", "Signé par le Vice-Président"),
+    SIGNE_PRESIDENT("SIGNE_PRESIDENT", "Signé par le Président"),
+    EN_ATTENTE_SIGNATURE("EN_ATTENTE_SIGNATURE", "En attente de signature de la Présidence"),  // ← AJOUTER CETTE LIGNE
+    ARCHIVE("ARCHIVE", "Archivé");
 
+    private final String code;
+    private final String libelle;
 
-    EN_ATTENTE_BO,
-    RECU_BUREAU_ORDRE,
-    VALIDE, ACTIF,  EN_ATTENTE,
-    SIGNE_VICE_PRESIDENT,
-    SIGNE_PRESIDENCE,
-    ARCHIVE,  // Terminé et envoyé à l'établissement
-
-
-
-    BROUILLON,
-    EN_ATTENTE_VERIFICATION, // Envoyé à la présidence
-    VALIDE_PRESIDENCE,       // Validé par le responsable de zone
-    INCOMPLET,              // Renvoyé au BO pour correction
-    SIGNE_VP, ARCHIVE_ET_RETOURNE,               // Signé par le Vice-Président
-
-
-
+    StatutDiplome(String code, String libelle) {
+        this.code = code;
+        this.libelle = libelle;
     }
+
+    public String getCode() {
+        return code;
+    }
+
+    public String getLibelle() {
+        return libelle;
+    }
+}

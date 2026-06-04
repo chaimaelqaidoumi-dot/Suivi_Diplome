@@ -15,7 +15,7 @@ public class residenceService {
 
     public List<Diplome> getDiplomesAValider() {
         // Récupère les diplômes qui attendent la signature de la présidence
-        return diplomeRepository.findByStatut(StatutDiplome.SIGNE_VICE_PRESIDENT);
+        return diplomeRepository.findByStatut(StatutDiplome.SIGNE_VP);
     }
 
     public Diplome signerParPresident(Long id) {
@@ -23,7 +23,7 @@ public class residenceService {
                 .orElseThrow(() -> new RuntimeException("Diplôme introuvable"));
 
         // Une fois signé ici, le Bureau d'Ordre pourra l'archiver
-        diplome.setStatut(StatutDiplome.SIGNE_PRESIDENCE);
+        diplome.setStatut(StatutDiplome.SIGNE_PRESIDENT);
 
         return diplomeRepository.save(diplome);
     }
