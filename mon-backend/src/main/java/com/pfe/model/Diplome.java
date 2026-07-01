@@ -2,24 +2,48 @@ package com.pfe.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "diplome")
 public class Diplome {
 
     @Id
+    @JsonIgnore
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "type_formation")
+    private String typeFormation;
+
+    @Column(name = "annee_universitaire")
+    private String anneeUniversitaire;
+
+    @Column(name = "numero_envoi_etablissement")
+    private String numeroEnvoiEtablissement;
+
+    @Column(name = "numero_envoi_arrivee_presidence")
+    private String numeroEnvoiArriveePresidence;
+
+    @Column(name = "numero_envoi_retour_etablissement")
+    private String numeroEnvoiRetourEtablissement;
+
+    @Column(name = "motif_incomplet", length = 500)
+    private String motifIncomplet;
 
     private String numeroDossier;
     private String numeroEnvoi;
     private String cin;
     private String cne;
-    private String nomLaureat;      // ← Vérifier ce nom
-    private String prenomLaureat;   // ← Vérifier ce nom
+    private String nomLaureat;
+    private String prenomLaureat;
     private String typeDiplome;
     private String fichierPath;
     private String motifRejet;
+
+    // Dans Diplome.java
+
+// Ajoute les getters et setters correspondants si tu n'utilises pas @Data
 
     @Enumerated(EnumType.STRING)
     private StatutDiplome statut;
@@ -33,6 +57,7 @@ public class Diplome {
 
     @ManyToOne
     @JoinColumn(name = "etablissement_id")
+
     private Etablissement etablissement;
 
     // Constructeurs
@@ -79,13 +104,17 @@ public class Diplome {
         this.cne = cne;
     }
 
-    // ← AJOUTER CES MÉTHODES
     public String getNomLaureat() {
         return nomLaureat;
     }
 
     public void setNomLaureat(String nomLaureat) {
         this.nomLaureat = nomLaureat;
+    }
+
+    // 🔥 ALIAS pour assurer la compatibilité avec la ligne 43 de ton DiplomeController
+    public void setNomCompletLaurat(String nomComplet) {
+        this.nomLaureat = nomComplet;
     }
 
     public String getPrenomLaureat() {
@@ -185,6 +214,56 @@ public class Diplome {
     }
 
     public String getNomEtablissement() {
-        return etablissement != null ? etablissement.getNom() : "Non defini";
+        return etablissement != null ? etablissement.getNom() : "Non défini";
+    }
+
+    public String getNumeroEnvoiEtablissement() {
+        return numeroEnvoiEtablissement;
+    }
+
+    public void setNumeroEnvoiEtablissement(String numeroEnvoiEtablissement) {
+        this.numeroEnvoiEtablissement = numeroEnvoiEtablissement;
+    }
+
+    public String getNumeroEnvoiArriveePresidence() {
+        return numeroEnvoiArriveePresidence;
+    }
+
+    public void setNumeroEnvoiArriveePresidence(String numeroEnvoiArriveePresidence) {
+        this.numeroEnvoiArriveePresidence = numeroEnvoiArriveePresidence;
+    }
+
+    public String getNumeroEnvoiRetourEtablissement() {
+        return numeroEnvoiRetourEtablissement;
+    }
+
+    public void setNumeroEnvoiRetourEtablissement(String numeroEnvoiRetourEtablissement) {
+        this.numeroEnvoiRetourEtablissement = numeroEnvoiRetourEtablissement;
+    }
+
+    public String getMotifIncomplet() {
+        return motifIncomplet;
+    }
+
+    public void setMotifIncomplet(String motifIncomplet) {
+        this.motifIncomplet = motifIncomplet;
+    }
+
+    // Ajoutez ces getters et setters dans votre classe Diplome.java
+
+    public String getTypeFormation() {
+        return typeFormation;
+    }
+
+    public void setTypeFormation(String typeFormation) {
+        this.typeFormation = typeFormation;
+    }
+
+    public String getAnneeUniversitaire() {
+        return anneeUniversitaire;
+    }
+
+    public void setAnneeUniversitaire(String anneeUniversitaire) {
+        this.anneeUniversitaire = anneeUniversitaire;
     }
 }

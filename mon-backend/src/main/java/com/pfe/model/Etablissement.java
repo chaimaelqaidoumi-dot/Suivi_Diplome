@@ -26,7 +26,7 @@ public class Etablissement {
     private String adresse;
 
     // Relation inverse : un établissement a plusieurs utilisateurs (BO, Responsables)
-    @JsonIgnore
+
     @OneToMany(mappedBy = "etablissement")
     private List<Utilisateur> utilisateurs;
 

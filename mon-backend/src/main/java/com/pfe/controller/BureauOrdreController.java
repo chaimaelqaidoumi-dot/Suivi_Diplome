@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/bureau-ordre")
-@CrossOrigin(origins = "http://localhost:3000") // Permet la connexion avec React
+
 public class BureauOrdreController {
 
     @Autowired
@@ -31,7 +31,7 @@ public class BureauOrdreController {
      */
     @PutMapping("/{id}/archiver")
     public ResponseEntity<String> archiverEtRenvoyer(@PathVariable Long id) {
-        diplomeService.archiverEtRetourner(id);
+        diplomeService.archiverDiplome(id);
         return ResponseEntity.ok("Diplôme enregistré, archivé et renvoyé à l'établissement.");
     }
 

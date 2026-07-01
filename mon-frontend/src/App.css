@@ -1,0 +1,234 @@
+/* --- BASES DE TON ANCIEN CODE --- */
+.App {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1 { color: #2c3e50; text-align: center; }
+
+/* --- STYLE DES FORMULAIRES (Optimisé) --- */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin: 20px auto;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column; /* Changé pour gérer les formulaires complexes */
+  gap: 15px;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  flex: 1;
+}
+
+/* --- BOUTONS --- */
+button {
+  padding: 12px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover { background-color: #2980b9; }
+
+.btn-logout {
+  background-color: #e74c3c;
+  float: right;
+  margin: 10px;
+}
+
+.btn-primary {
+  background-color: #2ecc71;
+  font-size: 1.1rem;
+}
+
+/* --- TABLEAUX --- */
+table {
+  width: 95%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+th, td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+th { background-color: #34495e; color: white; }
+
+tr:hover { background-color: #f1f1f1; }
+
+/* --- GESTION DES STATUTS (Pour le Workflow) --- */
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.EN_ATTENTE_VERIFICATION { background: #fff3cd; color: #856404; }
+.VALIDE_PRESIDENCE { background: #d4edda; color: #155724; }
+.INCOMPLET { background: #f8d7da; color: #721c24; }
+.SIGNE_VP { background: #cce5ff; color: #004085; }
+
+/* --- STYLE PAGE D'ACCUEIL (INDEX) --- */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  color: white;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 50px;
+}
+
+.step-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.step-card:hover { transform: translateY(-10px); }
+
+.step-card .icon { font-size: 3rem; margin-bottom: 15px; }
+
+/* --- LOGIN CONTAINER --- */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.login-container form {
+  width: 350px;
+}
+
+/* App.css */
+
+.index-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.hero {
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background-color: #e67e22;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.btn-primary:hover {
+  background-color: #d35400;
+  transform: scale(1.05);
+}
+
+.workflow-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.step-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  transition: translateY 0.3s;
+}
+
+.step-card:hover {
+  transform: translateY(-10px);
+}
+
+.step-card .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.step-card h3 {
+  color: #3498db;
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  color: #7f8c8d;
+  line-height: 1.5;
+}
+/* ✅ Forcer l'écriture gauche-droite pour tous les champs */
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input,
+select {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: bidi-override !important;
+}
+/* ✅ FIX FINAL - texte inversé */
+textarea,
+input,
+select {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: plaintext !important;
+}

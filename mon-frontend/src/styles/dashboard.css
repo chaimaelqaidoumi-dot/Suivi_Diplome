@@ -1,0 +1,578 @@
+/* ══════════════════════════════════════════════
+   DiplomaTrack — dashboard.css
+   Style original corrigé (Sans Header & Fix Formulaire)
+   ══════════════════════════════════════════════ */
+
+/* ── Variables ── */
+:root {
+  --primary: #1a5cb8;
+  --primary-dark: #0d1b2e;
+  --primary-light: #eef1f6;
+  --gray: #5a7095;
+  --gray-light: #8fa3bc;
+  --gray-lighter: #ccd7e8;
+  --border: #e0e6ed;
+  --bg-light: #f5f7fa;
+  --white: #ffffff;
+  --success: #1a7a4a;
+  --success-light: #d6f0e2;
+  --error: #c0392b;
+  --error-light: #fde8e6;
+  --warning: #f39c12;
+  --warning-light: #fdf3d8;
+  --sidebar-bg: #0d1b2e;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-light);
+  color: var(--primary-dark);
+}
+
+/* ══════════════════════════════════════════════
+   LAYOUT
+   ══════════════════════════════════════════════ */
+.dt-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════ */
+.dt-sidebar {
+  width: 260px;
+  background: var(--sidebar-bg);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.dt-sb-head {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.dt-sb-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.dt-sb-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dt-sb-subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+}
+
+.dt-sb-nav {
+  flex: 1;
+  padding: 30px 15px;
+}
+
+.dt-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 4px;
+}
+
+.dt-nav-item:hover {
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.85);
+}
+
+.dt-nav-item--active {
+  background: var(--primary);
+  color: white;
+}
+
+.dt-nav-icon {
+  font-size: 18px;
+}
+
+.dt-nav-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dt-nav-badge {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dt-sb-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.dt-user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dt-user-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.dt-user-info {
+  flex: 1;
+}
+
+.dt-user-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dt-user-role {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+}
+
+.dt-logout-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+
+.dt-logout-btn:hover {
+  color: white;
+}
+
+/* ══════════════════════════════════════════════
+   MAIN CONTENT (Ajusté pour la suppression du Topbar)
+   ══════════════════════════════════════════════ */
+.dt-main {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Les styles .dt-topbar obsolètes ont été nettoyés */
+
+.dt-content {
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══════════════════════════════════════════════
+   CARDS
+   ══════════════════════════════════════════════ */
+.dt-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  width: 100%;
+}
+
+.dt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.dt-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* ══════════════════════════════════════════════
+   BOUTONS
+   ══════════════════════════════════════════════ */
+.dt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 8px 16px;
+  transition: all 0.2s;
+}
+
+.dt-btn--primary {
+  background: var(--primary);
+  color: white;
+}
+
+.dt-btn--primary:hover {
+  background: #1a4a8a;
+  transform: translateY(-1px);
+}
+
+.dt-btn--outline {
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+}
+
+.dt-btn--outline:hover {
+  background: var(--primary-light);
+}
+
+.dt-btn--sm {
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+/* ══════════════════════════════════════════════
+   TABLEAU
+   ══════════════════════════════════════════════ */
+.dt-table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dt-th {
+  padding: 12px 16px;
+  text-align: left;
+  background: #f8f9fa;
+  color: var(--gray);
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.dt-td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+
+.dt-tr:hover .dt-td {
+  background: #fafbfd;
+}
+
+/* ══════════════════════════════════════════════
+   BADGES
+   ══════════════════════════════════════════════ */
+.dt-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dt-motif {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--error-light);
+  color: var(--error);
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* ══════════════════════════════════════════════
+   FORMULAIRE (Correction logo noir et étirement)
+   ══════════════════════════════════════════════ */
+.dt-form-card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  width: 100%;
+  max-width: 1000px; /* Évite que le formulaire prenne tout l'écran en largeur */
+  margin: 0 auto;    /* Centre le bloc proprement */
+  box-shadow: var(--shadow);
+}
+
+.dt-form-header {
+  /* Correction : Remplacement du fond envahissant par un aplat propre ou dégradé confiné */
+  background: var(--white);
+  padding: 24px;
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border);
+}
+
+.dt-form-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.dt-form-sub {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.dt-form-body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--white);
+}
+
+.dt-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .dt-grid-2, .dt-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dt-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.dt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dt-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+
+.dt-req {
+  color: var(--error);
+  margin-left: 2px;
+}
+
+.dt-input,
+.dt-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.dt-input:focus,
+.dt-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 92, 184, 0.1);
+}
+
+.dt-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238fa3bc' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.dt-file-input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px dashed var(--gray-lighter);
+  border-radius: 8px;
+  background: var(--bg-light);
+  cursor: pointer;
+}
+
+.dt-file-name {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.dt-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+
+.dt-submit-btn:hover {
+  background: #144993;
+  box-shadow: 0 4px 12px rgba(26, 92, 184, 0.2);
+}
+
+/* ══════════════════════════════════════════════
+   ALERTES
+   ══════════════════════════════════════════════ */
+.dt-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.dt-alert--success {
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.dt-alert--error {
+  background: var(--error-light);
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+/* ══════════════════════════════════════════════
+   MODAL
+   ══════════════════════════════════════════════ */
+.dt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dt-modal {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  width: 500px;
+  max-width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.dt-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dt-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dt-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--gray);
+}
+
+.dt-detail-row {
+  display: flex;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gray-lighter);
+}
+
+.dt-detail-label {
+  width: 140px;
+  font-weight: 600;
+  color: var(--gray);
+  font-size: 12px;
+}
+
+.dt-detail-value {
+  flex: 1;
+  color: var(--primary-dark);
+}
+
+.dt-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+/* ══════════════════════════════════════════════
+   UTILITAIRES
+   ══════════════════════════════════════════════ */
+.dt-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray-light);
+}
+
+.dt-loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--gray);
+}

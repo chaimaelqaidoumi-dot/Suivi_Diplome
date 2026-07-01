@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_gestion_diplomes
+    environment:
+      MYSQL_ROOT_PASSWORD:
+      MYSQL_DATABASE: gestion_diplomes
+      MYSQL_ALLOW_EMPTY_PASSWORD: yes
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build:
+      context: ./mon-backend
+      dockerfile: Dockerfile
+    container_name: backend_gestion_diplomes
+    ports:
+      - "8082:8081"
+    environment:
+      # Ces variables remplacent les valeurs par défaut dans application.properties
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/gestion_diplomes?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD:
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./mon-frontend
+      dockerfile: Dockerfile
+    container_name: frontend_gestion_diplomes
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  uploads_data:

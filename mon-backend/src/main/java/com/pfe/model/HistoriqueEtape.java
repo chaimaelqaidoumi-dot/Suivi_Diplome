@@ -2,6 +2,7 @@ package com.pfe.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "historique_etape")
@@ -13,8 +14,8 @@ public class HistoriqueEtape {
 
     @ManyToOne
     @JoinColumn(name = "diplome_id")
-    private Diplome diplome;
 
+    private Diplome diplome;
     @Enumerated(EnumType.STRING)
     private StatutDiplome statut;
 

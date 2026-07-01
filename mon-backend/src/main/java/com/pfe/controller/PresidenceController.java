@@ -13,7 +13,7 @@ import java.util.stream.Collectors; // Important pour le filtrage
 
 @RestController
 @RequestMapping("/api/presidence")
-@CrossOrigin(origins = "http://localhost:3000")
+
 public class PresidenceController {
 
     @Autowired
@@ -54,7 +54,7 @@ public class PresidenceController {
 
     @PostMapping("/{id}/finaliser")
     public ResponseEntity<String> finaliserDossier(@PathVariable Long id) {
-        diplomeService.archiverEtRetourner(id);
+        diplomeService.archiverDiplome(id);
         return ResponseEntity.ok("Diplôme archivé et renvoyé à l'établissement avec succès.");
     }
 }

@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = "http://localhost:3000") // Pour permettre à React de communiquer avec Spring
+
 public class AdminController {
 
     @Autowired

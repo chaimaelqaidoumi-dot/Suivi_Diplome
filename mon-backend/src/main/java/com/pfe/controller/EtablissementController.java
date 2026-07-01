@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/etablissement")
-@CrossOrigin(origins = "http://localhost:3000")
+
 public class EtablissementController {
 
     @Autowired

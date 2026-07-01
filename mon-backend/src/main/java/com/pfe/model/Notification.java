@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Data
@@ -28,10 +29,12 @@ public class Notification {
 
     @ManyToOne
     @JoinColumn(name = "etablissement_id")
+
     private Etablissement etablissement;
 
     @ManyToOne
     @JoinColumn(name = "diplome_id")
+
     private Diplome diplome;
 
     @PrePersist

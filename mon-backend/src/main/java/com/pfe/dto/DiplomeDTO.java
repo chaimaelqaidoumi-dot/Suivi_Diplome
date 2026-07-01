@@ -4,14 +4,19 @@ import com.pfe.model.Diplome;
 import java.time.LocalDateTime;
 
 public class DiplomeDTO {
+
+    private String numeroEnvoiEtablissement;
+    private String numeroEnvoiArriveePresidence;
+    private String numeroEnvoiRetourEtablissement;
+    private String motifIncomplet;
+
     private Long id;
     private String numeroDossier;
     private String numeroEnvoi;
     private String cin;
     private String cne;
-    private String nomLaureat;      // ← AJOUTER
-    private String prenomLaureat;   // ← AJOUTER
-    private String identifiant;
+    private String nomLaureat;
+    private String prenomLaureat;
     private String typeDiplome;
     private String nomEtablissement;
     private Long etablissementId;
@@ -21,11 +26,90 @@ public class DiplomeDTO {
     private LocalDateTime dateValidation;
     private LocalDateTime dateSignatureVP;
     private LocalDateTime dateSignaturePresident;
+    private String fichierPath;
 
     // Constructeurs
     public DiplomeDTO() {}
 
-    // Getters et Setters
+    // Conversion depuis l'entité
+    public static DiplomeDTO fromEntity(Diplome diplome) {
+        DiplomeDTO dto = new DiplomeDTO();
+        dto.setId(diplome.getId());
+        dto.setNumeroDossier(diplome.getNumeroDossier());
+        dto.setNumeroEnvoi(diplome.getNumeroEnvoi());
+        dto.setCin(diplome.getCin());
+        dto.setCne(diplome.getCne());
+        dto.setNomLaureat(diplome.getNomLaureat());
+        dto.setPrenomLaureat(diplome.getPrenomLaureat());
+        dto.setTypeDiplome(diplome.getTypeDiplome());
+        dto.setStatut(diplome.getStatut() != null ? diplome.getStatut().name() : null);
+        dto.setMotifRejet(diplome.getMotifRejet());
+        dto.setDateDepot(diplome.getDateDepotEtablissement());
+        dto.setDateValidation(diplome.getDateValidationResponsable());
+        dto.setDateSignatureVP(diplome.getDateSignatureVicePresident());
+        dto.setDateSignaturePresident(diplome.getDateSignaturePresident());
+
+        // ✅ AJOUTER LA RÉCUPÉRATION DU CHEMIN DU FICHIER
+        dto.setFichierPath(diplome.getFichierPath());
+
+        dto.setNumeroEnvoiEtablissement(diplome.getNumeroEnvoiEtablissement());
+        dto.setNumeroEnvoiArriveePresidence(diplome.getNumeroEnvoiArriveePresidence());
+        dto.setNumeroEnvoiRetourEtablissement(diplome.getNumeroEnvoiRetourEtablissement());
+        dto.setMotifIncomplet(diplome.getMotifIncomplet());
+
+        if (diplome.getEtablissement() != null) {
+            dto.setNomEtablissement(diplome.getEtablissement().getNom());
+            dto.setEtablissementId(diplome.getEtablissement().getId());
+        }
+
+        return dto;
+    }
+
+    // =========================================================
+    // 🟢 GETTERS ET SETTERS
+    // =========================================================
+
+    // ✅ GETTER ET SETTER POUR fichierPath
+    public String getFichierPath() {
+        return fichierPath;
+    }
+
+    public void setFichierPath(String fichierPath) {
+        this.fichierPath = fichierPath;
+    }
+
+    public String getNumeroEnvoiEtablissement() {
+        return numeroEnvoiEtablissement;
+    }
+
+    public void setNumeroEnvoiEtablissement(String numeroEnvoiEtablissement) {
+        this.numeroEnvoiEtablissement = numeroEnvoiEtablissement;
+    }
+
+    public String getNumeroEnvoiArriveePresidence() {
+        return numeroEnvoiArriveePresidence;
+    }
+
+    public void setNumeroEnvoiArriveePresidence(String numeroEnvoiArriveePresidence) {
+        this.numeroEnvoiArriveePresidence = numeroEnvoiArriveePresidence;
+    }
+
+    public String getNumeroEnvoiRetourEtablissement() {
+        return numeroEnvoiRetourEtablissement;
+    }
+
+    public void setNumeroEnvoiRetourEtablissement(String numeroEnvoiRetourEtablissement) {
+        this.numeroEnvoiRetourEtablissement = numeroEnvoiRetourEtablissement;
+    }
+
+    public String getMotifIncomplet() {
+        return motifIncomplet;
+    }
+
+    public void setMotifIncomplet(String motifIncomplet) {
+        this.motifIncomplet = motifIncomplet;
+    }
+
     public Long getId() {
         return id;
     }
@@ -66,7 +150,6 @@ public class DiplomeDTO {
         this.cne = cne;
     }
 
-    // ← AJOUTER CES GETTERS ET SETTERS
     public String getNomLaureat() {
         return nomLaureat;
     }
@@ -162,31 +245,5 @@ public class DiplomeDTO {
 
     public void setDateSignaturePresident(LocalDateTime dateSignaturePresident) {
         this.dateSignaturePresident = dateSignaturePresident;
-    }
-
-    // Conversion depuis l'entité
-    public static DiplomeDTO fromEntity(Diplome diplome) {
-        DiplomeDTO dto = new DiplomeDTO();
-        dto.setId(diplome.getId());
-        dto.setNumeroDossier(diplome.getNumeroDossier());
-        dto.setNumeroEnvoi(diplome.getNumeroEnvoi());
-        dto.setCin(diplome.getCin());
-        dto.setCne(diplome.getCne());
-        dto.setNomLaureat(diplome.getNomLaureat());      // ← Maintenant reconnu
-        dto.setPrenomLaureat(diplome.getPrenomLaureat()); // ← Maintenant reconnu
-        dto.setTypeDiplome(diplome.getTypeDiplome());
-        dto.setStatut(diplome.getStatut() != null ? diplome.getStatut().name() : null);
-        dto.setMotifRejet(diplome.getMotifRejet());
-        dto.setDateDepot(diplome.getDateDepotEtablissement());
-        dto.setDateValidation(diplome.getDateValidationResponsable());
-        dto.setDateSignatureVP(diplome.getDateSignatureVicePresident());
-        dto.setDateSignaturePresident(diplome.getDateSignaturePresident());
-
-        if (diplome.getEtablissement() != null) {
-            dto.setNomEtablissement(diplome.getEtablissement().getNom());
-            dto.setEtablissementId(diplome.getEtablissement().getId());
-        }
-
-        return dto;
     }
 }
